@@ -10,17 +10,11 @@
   "headers": [
     {
       "source": "/assets/(.*)",
-      "redirects": [
-    { "source": "/packages/starter-package/:name(starter|studio|world)-package", "destination": "/packages/:name", "permanent": true }
-  ],
-  "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
     {
       "source": "/(css|js)/(.*)",
-      "redirects": [
-    { "source": "/packages/starter-package/:name(starter|studio|world)-package", "destination": "/packages/:name", "permanent": true }
-  ],
-  "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }]
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }]
     }
   ]
 }
