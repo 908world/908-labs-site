@@ -26,6 +26,10 @@ Each section exists up to **three times** in the HTML, once per breakpoint (desk
 - **Counters**: change `data-counter-end="15"` and the number inside the span.
 - **Services carousel labels**: they're in the pills' HTML. The fourth pill's label list sits in `site.js` → `initCarousels` (`labels`).
 
+## After changing `site.css` or `site.js`
+
+Bump the `?v=` number on both files in every page, so returning visitors get the new version straight away.
+
 ## Editing images
 
 Replace the file in `assets/img/` and keep the filename. If you use a new filename, update `src` and `srcset` everywhere it appears.
