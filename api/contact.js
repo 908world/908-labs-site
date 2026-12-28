@@ -23,7 +23,7 @@ async function readBody(req) {
   try { return JSON.parse(raw); } catch { return Object.fromEntries(new URLSearchParams(raw)); }
 }
 
-const isPackage = form => /package$/i.test(form || '');
+const isPackage = form => /(package|launch page)$/i.test(form || '');
 const slug = s => String(s || 'general').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 const pick = (data, ...keys) => {
@@ -91,7 +91,7 @@ module.exports = async (req, res) => {
   const to = (process.env.CONTACT_TO || 'labs@908.world').split(',').map(s => s.trim());
 
   // 1) the enquiry, to the studio. The subject starts with the form in brackets so inbox filters can sort them:
-  //   [Starter Package] / [Studio Package] / [World Package] / [Contact page] / [General enquiry]
+  //   [Launch Page] / [Starter Package] / [Studio Package] / [World Package] / [Contact page] / [General enquiry]
   const rows = [['Enquiry', form], ...fields].map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#666;vertical-align:top">${esc(k)}</td><td style="padding:4px 0;white-space:pre-wrap">${esc(v)}</td></tr>`).join('');
   const studio = await send(key, {
     from, to, reply_to: email,
@@ -111,7 +111,7 @@ module.exports = async (req, res) => {
   if (process.env.CONTACT_FROM) {
     const c = await send(key, {
       from, to: [email], reply_to: to[0],
-      subject: isPackage(form) ? `Your ${form} enquiry — 908 Labs` : "Thanks, we've got your message — 908 Labs",
+      subject: isPackage(form) ? `Your ${form} enquiry | 908 Labs` : "Thanks, we've got your message | 908 Labs",
       html: confirmationHtml(first, fields, form),
       tags: [{ name: 'form', value: slug(form) }, { name: 'type', value: 'confirmation' }],
     });

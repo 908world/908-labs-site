@@ -2,14 +2,23 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/packages/starter-package/:name(starter|studio|world)-package", "destination": "/packages/:name", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "redirects": [
+    { "source": "/packages/starter-package/:name(starter|studio|world)-package", "destination": "/packages/:name", "permanent": true }
+  ],
+  "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
     {
       "source": "/(css|js)/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }]
+      "redirects": [
+    { "source": "/packages/starter-package/:name(starter|studio|world)-package", "destination": "/packages/:name", "permanent": true }
+  ],
+  "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }]
     }
   ]
 }

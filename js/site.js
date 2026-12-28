@@ -517,12 +517,25 @@
           }
           setState('success');
           form.reset();
+          if (form.dataset.formDefault) form.dataset.form = form.dataset.formDefault;
         } catch (err) {
           setState('error');
           setTimeout(() => setState('idle'), 4000);
         }
       });
     });
+  }
+
+  // Links with data-enquiry="Launch Page" label the footer form with that offer and start the message.
+  function initEnquiryLinks() {
+    document.querySelectorAll('a[data-enquiry]').forEach(a => a.addEventListener('click', () => {
+      document.querySelectorAll('form[data-form="General enquiry"]').forEach(form => {
+        form.dataset.formDefault = form.dataset.form;
+        form.dataset.form = a.dataset.enquiry;
+        const msg = form.querySelector('textarea[name="Message"]');
+        if (msg && !msg.value) msg.value = a.dataset.message || '';
+      });
+    }));
   }
 
   /* ------------------------------------------------------------ 7b. clickable cards */
@@ -569,6 +582,7 @@
     initHover();
     initNav();
     initForms();
+    initEnquiryLinks();
     initCardLinks();
     initSmoothScroll();
     document.documentElement.classList.add('js-ready');

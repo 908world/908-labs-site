@@ -8,7 +8,7 @@ The 908 Labs site, moved off Framer. It's plain static HTML, CSS and a little Ja
 | --- | --- |
 | `index.html`, `about.html`, `projects.html`, `packages.html`, `contact-us.html`, `404.html` | Top-level pages |
 | `projects/*.html` | Case-study pages (flee-fm, superlative, winnergy, sunfired, corey-jacobs) |
-| `packages/starter-package/*.html` | Package detail pages |
+| `packages/*.html` | Package detail pages |
 | `css/framer-*.css` | The original Framer layout and typography styles, exported unchanged. Layout tweaks go here. |
 | `css/components-*.css` | Extra Framer component styles, only needed by the phone menu on About |
 | `css/site.css` | Hand-written additions: hover transitions, form spinner, smooth scroll |
@@ -41,6 +41,7 @@ Each form says where it came from, and the enquiry email subject starts with it 
 
 | Form | Subject starts with |
 | --- | --- |
+| Launch Page button on Packages | `[Launch Page]` |
 | Starter / Studio / World package pages | `[Starter Package]`, `[Studio Package]`, `[World Package]` |
 | Contact page | `[Contact page]` |
 | Footer "Get in Touch" (every page) | `[General enquiry]` |
@@ -67,11 +68,7 @@ Headlines and buttons use **Helvetica Now Text**, and all body copy uses **Apfel
 
 ## Links
 
-- The "View Live Site" buttons on the case studies link to each project's live site. Superlative has no URL yet: add one to its button in `projects/superlative.html` (the `<a` just before "View Live Site").
+- The "View Live Site" buttons on the case studies link to each project's live site. Superlative has no button because it has no URL yet.
+- The old `/packages/starter-package/…` addresses redirect to `/packages/starter`, `/studio` and `/world` (`vercel.json`).
 - The footer Instagram icon links to @908world.
 - Every project card links to its case study.
-
-## Carried over from the live Framer site as-is
-
-- The nav shows "Projects (06)", but there are five project pages.
-- On About, the phone menu's fourth link reads "Journal" and goes to /packages.
