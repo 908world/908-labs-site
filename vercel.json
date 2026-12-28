@@ -3,7 +3,9 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/packages/starter-package/:name(starter|studio|world)-package", "destination": "/packages/:name", "permanent": true }
+    { "source": "/packages/starter-package/starter-package", "destination": "/packages/starter", "permanent": true },
+    { "source": "/packages/starter-package/studio-package", "destination": "/packages/studio", "permanent": true },
+    { "source": "/packages/starter-package/world-package", "destination": "/packages/world", "permanent": true }
   ],
   "headers": [
     {
