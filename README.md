@@ -57,7 +57,7 @@ Every field is required. On the contact forms, "Phone no." was replaced by a Mes
 Settings live in Vercel → Project → Settings → Environment Variables:
 
 - `RESEND_API_KEY`: your Resend key (required)
-- `CONTACT_TO`: where enquiries go (default `labs@908.world`)
+- `CONTACT_TO`: no longer used. Enquiries go to the `ENQUIRY_INBOX` address at the top of `api/contact.js` (currently `908world@gmail.com`)
 - `CONTACT_FROM`: a sender on a domain you've verified in Resend, e.g. `908 Labs <hello@908.world>`. **Confirmation emails only go out once this is set.** Until the domain is verified, Resend only delivers to your own Resend inbox.
 
 After changing a variable, redeploy (Vercel → Deployments → ⋯ → Redeploy).

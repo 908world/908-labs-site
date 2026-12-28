@@ -4,10 +4,13 @@
 //
 // Environment variables (Vercel → Project → Settings → Environment Variables):
 //   RESEND_API_KEY   your Resend API key                                  (required)
-//   CONTACT_TO       where enquiries go                (default: labs@908.world)
 //   CONTACT_FROM     sender on a domain verified in Resend, e.g. 908 Labs <hello@908.world>
 //                    Until this is set, Resend only delivers to your own Resend inbox,
 //                    so the confirmation email to the enquirer is skipped.
+
+// Where enquiries (and customers' replies to the confirmation) go. Set here, not in Vercel:
+// the old CONTACT_TO variable (info@908.world) is no longer used. Add more addresses to the list if needed.
+const ENQUIRY_INBOX = ['908world@gmail.com'];
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -88,7 +91,7 @@ module.exports = async (req, res) => {
   if (missing) { res.statusCode = 400; return res.end(JSON.stringify({ ok: false, error: 'Please fill in every field' })); }
 
   const from = process.env.CONTACT_FROM || '908 Labs <onboarding@resend.dev>';
-  const to = (process.env.CONTACT_TO || 'labs@908.world').split(',').map(s => s.trim());
+  const to = ENQUIRY_INBOX;
 
   // 1) the enquiry, to the studio. The subject starts with the form in brackets so inbox filters can sort them:
   //   [Launch Page] / [Starter Package] / [Studio Package] / [World Package] / [Contact page] / [General enquiry]
