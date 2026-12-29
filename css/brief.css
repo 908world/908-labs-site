@@ -1,0 +1,68 @@
+@font-face{font-family:"HN";src:url("/assets/fonts/lmYnbmzhei7iWz0koOJfcSjaVlo.woff2");font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:"Apfel";src:url("/assets/fonts/KwK0fH9Qx1gAi2nY6HV637MnF0.woff2");font-display:swap}
+:root{--panel:#161616;--line:#3a3a3a;--dim:#a6a6a6;--heat:#ff5a1f;--deep:#5c0a12}
+*{box-sizing:border-box}
+html{background:#fff;-webkit-text-size-adjust:100%}
+body{margin:0;color:#000;font:16px/1.45 "Apfel",Arial,sans-serif}
+[hidden]{display:none!important}
+.top{padding:12px 40px 0}
+.logo{display:inline-block;border-radius:12px;background:#000;line-height:0;padding:0 8px}
+.logo img{width:72px;height:56px;object-fit:cover}
+h1,legend,button{font-family:"HN",Arial,sans-serif;font-style:italic;font-weight:700;letter-spacing:-.045em}
+main{padding:0 40px 80px;max-width:1920px;margin:0 auto}
+.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding:56px 0 40px}
+h1{font-size:clamp(56px,9vw,136px);line-height:.88;margin:0;text-wrap:balance}
+.intro p{margin:0;max-width:25em;font-size:18px}
+.work{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+.panel{background:var(--panel);color:#f2f2f2;border-radius:80px;padding:72px 64px;margin:0}
+fieldset{border:0;padding:0;margin:0 0 64px;min-width:0}
+fieldset:last-child{margin:0}
+legend{font-size:34px;line-height:1.05;padding:0;margin:0 0 18px;color:#fff;text-wrap:balance}
+label{display:block;color:var(--dim);margin:18px 0 8px}
+.opt{margin-left:6px;color:#8a8a8a}
+.opt::before{content:"("}.opt::after{content:")"}
+input[type=text],textarea{width:100%;font:18px/1.45 "Apfel",Arial,sans-serif;color:#fff;background:#0b0b0b;border:1px solid #6b6b6b;border-radius:18px;padding:14px 18px;resize:vertical;field-sizing:content;transition:border-color .2s}
+input::placeholder,textarea::placeholder{color:#8a8a8a;opacity:1}
+input[type=text]:focus,textarea:focus{outline:2px solid var(--heat);outline-offset:1px;border-color:var(--heat)}
+.hint{color:var(--dim);margin:12px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips label{margin:0;position:relative}
+.chips input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.chips span{display:block;padding:11px 20px;border:1px solid #6b6b6b;border-radius:16px;color:#f2f2f2;transition:background .2s,color .2s}
+.chips input:hover+span{border-color:#fff}
+.chips input:checked+span{background:#fff;border-color:#fff;color:#000}
+.chips input:focus-visible+span{outline:2px solid var(--heat);outline-offset:3px}
+.chips input:disabled+span{opacity:.45}
+.side{position:sticky;top:16px;height:calc(100vh - 32px);height:calc(100dvh - 32px);min-height:420px;border-radius:80px;padding:40px 40px 32px;display:flex;flex-direction:column;gap:20px;
+ background:var(--deep) url("/assets/brief/heat.jpg") center/cover}
+.sheet{flex:1;min-height:0;overflow:auto;background:#fff;border-radius:12px;padding:32px 30px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.5;overscroll-behavior:contain}
+.sheet:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.sheet .tag{color:#a32a08}
+.sheet .gap{background:#ffe3d6;border-radius:4px;padding:0 3px}
+.sheet .hot{animation:hot 1.4s ease-out}
+@keyframes hot{from{background:#ffb48f}to{background:transparent}}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+button{font-size:17px;min-height:56px;padding:0 24px;border-radius:18px;border:1px solid transparent;cursor:pointer;background:#000;color:#fff;transition:opacity .2s}
+button:hover{opacity:.82}
+button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+button.primary{background:#fff;color:#000;flex:1 1 180px}
+button.quiet{background:rgba(0,0,0,.35)}
+button:disabled{cursor:progress;opacity:.6}
+.status{margin:0;color:#fff;min-height:1.45em}
+.nojs{padding:0 40px 40px}
+@media (max-width:1000px){
+ .work{grid-template-columns:minmax(0,1fr)}
+ .side{position:static;height:auto;min-height:0}
+ .sheet{max-height:60vh}
+ .intro{flex-direction:column;align-items:flex-start;gap:24px}
+}
+@media (max-width:640px){
+ main{padding:0 8px 24px}.top{padding:8px 16px 0}
+ .intro{padding:40px 12px 28px}
+ .panel{border-radius:48px;padding:44px 22px}
+ .side{border-radius:48px;padding:22px 16px 24px}
+ .sheet{padding:22px 18px}
+ legend{font-size:29px}fieldset{margin-bottom:52px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+textarea{min-height:84px}#content{min-height:230px}

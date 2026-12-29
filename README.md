@@ -30,6 +30,14 @@ Each section exists up to **three times** in the HTML, once per breakpoint (desk
 
 Bump the `?v=` number on both files in every page, so returning visitors get the new version straight away.
 
+## Hidden page: /brief
+
+`/brief` turns six answers into a landing page prompt for Claude Fable 5 and saves it as a PDF. Nothing links to it and search engines are told to skip it, but anyone with the address can open it. It runs entirely in the browser and sends nothing anywhere.
+
+- Prompt wording and the model name: `js/brief.js` (`sections()` and `MODEL`)
+- Styles: `css/brief.css`. PDF library: `js/jspdf.umd.min.js` (jsPDF 4.2.1, MIT)
+- Bump `?v=` in `brief.html` after changing either file
+
 ## Editing images
 
 Replace the file in `assets/img/` and keep the filename. If you use a new filename, update `src` and `srcset` everywhere it appears.

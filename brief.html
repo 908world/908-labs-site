@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brief to prompt | 908 Labs™</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="same-origin">
+<link rel="icon" href="/assets/img/4qBslxFFQMsQTsCELNN4s0qQw.png" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/assets/img/K0LWANqoiIkGkUovoNLPH6iWL18.png" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/css/brief.css?v=1">
+<script defer src="/js/jspdf.umd.min.js"></script>
+<script defer src="/js/brief.js?v=1"></script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="908 Labs home"><img src="/assets/img/MsFQPfdgVU5jxvRNGKGMSKqRSbg-512.png" alt="" width="96" height="96"></a>
+</header>
+<main>
+  <div class="intro">
+    <h1>Brief to prompt</h1>
+    <p>Answer six questions about a business. Download a PDF that tells Claude Fable 5 how to build its landing page.</p>
+  </div>
+  <div class="work">
+    <form class="panel" id="brief" autocomplete="off" novalidate>
+      <fieldset>
+        <legend>What's the business?</legend>
+        <label for="name">Business name</label>
+        <input id="name" name="name" type="text" maxlength="80" placeholder="Marlowe's">
+        <label for="what">What it does, and where</label>
+        <textarea id="what" name="what" rows="2" maxlength="400" placeholder="A 24-seat neighbourhood restaurant in Camden, cooking over fire"></textarea>
+      </fieldset>
+      <fieldset>
+        <legend>What kind of business is it?</legend>
+        <div class="chips" data-chips="kind">
+          <label><input type="radio" name="kind" value="Music and events"><span>Music and events</span></label>
+          <label><input type="radio" name="kind" value="Fashion"><span>Fashion</span></label>
+          <label><input type="radio" name="kind" value="Food and drink"><span>Food and drink</span></label>
+          <label><input type="radio" name="kind" value="Wellness"><span>Wellness</span></label>
+          <label><input type="radio" name="kind" value="Creative studio"><span>Creative studio</span></label>
+          <label><input type="radio" name="kind" value="Technology"><span>Technology</span></label>
+          <label><input type="radio" name="kind" value="Other"><span>Other</span></label>
+        </div>
+        <div id="other-wrap" hidden><label for="other">Describe it in a few words</label>
+        <input id="other" name="other" type="text" maxlength="80" placeholder="Independent jeweller"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Who is the page for?</legend>
+        <label for="audience">The visitor, and what they need to know before they act</label>
+        <textarea id="audience" name="audience" rows="3" maxlength="600" placeholder="Couples and small groups planning a weekend dinner. They want to see the food, the prices and whether there's a table."></textarea>
+      </fieldset>
+      <fieldset>
+        <legend>How should it feel?</legend>
+        <p class="hint" id="tone-hint">Pick up to two.</p>
+        <div class="chips" data-chips="tone" aria-describedby="tone-hint">
+          <label><input type="checkbox" name="tone" value="Welcoming"><span>Welcoming</span></label>
+          <label><input type="checkbox" name="tone" value="Sophisticated"><span>Sophisticated</span></label>
+          <label><input type="checkbox" name="tone" value="Playful"><span>Playful</span></label>
+          <label><input type="checkbox" name="tone" value="Direct"><span>Direct</span></label>
+          <label><input type="checkbox" name="tone" value="Raw"><span>Raw</span></label>
+          <label><input type="checkbox" name="tone" value="Cinematic"><span>Cinematic</span></label>
+        </div>
+        <label for="look">Colours, fonts or sites to take cues from <span class="opt">optional</span></label>
+        <textarea id="look" name="look" rows="2" maxlength="600" placeholder="Charcoal and ember orange. Photography does the work."></textarea>
+      </fieldset>
+      <fieldset>
+        <legend>What should visitors do?</legend>
+        <label for="action">The one main action</label>
+        <input id="action" name="action" type="text" maxlength="120" placeholder="Book a table by text">
+        <label for="target">Link, phone number or email it goes to <span class="opt">optional</span></label>
+        <input id="target" name="target" type="text" maxlength="300" placeholder="sms:+44 7700 900123">
+      </fieldset>
+      <fieldset>
+        <legend>What goes on the page?</legend>
+        <label for="content">Paste real copy, prices, hours, dates, quotes and links</label>
+        <textarea id="content" name="content" rows="8" maxlength="12000" placeholder="Open Wed to Sun, 6pm to 11pm&#10;Set menu £42, five courses&#10;12 Example Street, NW1"></textarea>
+        <p class="hint">Anything missing gets a marked placeholder, so nothing is made up.</p>
+      </fieldset>
+      <fieldset>
+        <legend>Build it as</legend>
+        <div class="chips">
+          <label><input type="radio" name="format" value="html" checked><span>One HTML file</span></label>
+          <label><input type="radio" name="format" value="next"><span>Next.js project</span></label>
+        </div>
+      </fieldset>
+    </form>
+    <aside class="side" aria-label="Your prompt">
+      <div class="sheet" id="sheet" tabindex="0" role="region" aria-label="Prompt preview"></div>
+      <div class="actions">
+        <button type="button" class="primary" id="download">Download PDF</button>
+        <button type="button" id="copy">Copy prompt</button>
+        <button type="button" class="quiet" id="clear">Clear answers</button>
+      </div>
+      <p class="status" id="status" role="status"></p>
+    </aside>
+  </div>
+</main>
+<noscript><p class="nojs">Turn on JavaScript to use this page.</p></noscript>
+</body>
+</html>
