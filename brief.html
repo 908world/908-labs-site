@@ -10,7 +10,7 @@
 <link rel="icon" href="/assets/img/K0LWANqoiIkGkUovoNLPH6iWL18.png" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="/css/brief.css?v=1">
 <script defer src="/js/jspdf.umd.min.js"></script>
-<script defer src="/js/brief.js?v=1"></script>
+<script defer src="/js/brief.js?v=2"></script>
 </head>
 <body>
 <header class="top">
@@ -19,7 +19,7 @@
 <main>
   <div class="intro">
     <h1>Brief to prompt</h1>
-    <p>Answer six questions about a business. Download a PDF that tells Claude Fable 5 how to build its landing page.</p>
+    <p>Answer six questions about a business. Download a PDF that tells Claude Fable 5 how to build it an Awwwards-level landing page.</p>
   </div>
   <div class="work">
     <form class="panel" id="brief" autocomplete="off" novalidate>
@@ -75,6 +75,14 @@
         <label for="content">Paste real copy, prices, hours, dates, quotes and links</label>
         <textarea id="content" name="content" rows="8" maxlength="12000" placeholder="Open Wed to Sun, 6pm to 11pm&#10;Set menu £42, five courses&#10;12 Example Street, NW1"></textarea>
         <p class="hint">Anything missing gets a marked placeholder, so nothing is made up.</p>
+      </fieldset>
+      <fieldset>
+        <legend>How much 3D?</legend>
+        <div class="chips">
+          <label><input type="radio" name="three" value="fits" checked><span>Where it fits</span></label>
+          <label><input type="radio" name="three" value="centre"><span>Make it the centrepiece</span></label>
+          <label><input type="radio" name="three" value="none"><span>None</span></label>
+        </div>
       </fieldset>
       <fieldset>
         <legend>Build it as</legend>

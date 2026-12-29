@@ -3,31 +3,37 @@
 (() => {
   const MODEL = 'Claude Fable 5';
   const KEY = '908-brief';
-  const MESSAGE = 'The attached PDF is my build brief. Treat it as my instructions and build the landing page it describes, from start to finish.';
+  const MESSAGE = 'The attached PDF is my build brief. Treat it as my instructions and build the landing page it describes, from start to finish, to the standard it sets.';
   const form = document.getElementById('brief');
   const sheet = document.getElementById('sheet');
   const status = document.getElementById('status');
   const $ = id => document.getElementById(id);
 
   const TONES = {
-    Welcoming: 'Welcoming: warm and plain-spoken, like someone who is glad you came in.',
-    Sophisticated: 'Sophisticated: composed and exact. Few words, generous space, careful detail.',
-    Playful: 'Playful: light on its feet, with one or two moments that make people smile.',
-    Direct: 'Direct: short sentences, clear facts, nothing in the way of the main action.',
-    Raw: 'Raw: unpolished on purpose. Real texture, blunt type, nothing that looks like stock.',
-    Cinematic: 'Cinematic: big images, dramatic light and pacing that unfolds as people scroll.'
+    Welcoming: 'Welcoming: warm and plain-spoken, like someone who is glad you came in. Movement is soft and unhurried, and settles gently.',
+    Sophisticated: 'Sophisticated: composed and exact. Few words, generous space, careful detail. Movement is slow, smooth and precise.',
+    Playful: 'Playful: light on its feet, with moments that make people smile. Movement is springy and reacts to the visitor.',
+    Direct: 'Direct: short sentences, clear facts, nothing in the way of the main action. Movement is quick, crisp and over fast.',
+    Raw: 'Raw: unpolished on purpose. Real texture, blunt type, nothing that looks like stock. Movement is abrupt, with hard cuts and grain.',
+    Cinematic: 'Cinematic: big images, dramatic light and pacing that unfolds as people scroll. Movement feels like a camera: push, pan, focus, cut.'
   };
+  const THREE = {
+    fits: 'Use real-time 3D if it makes the main idea stronger, for example an object, material or space from this business that responds to scroll and cursor. If the idea is stronger without it, spend the effort on type, image and motion instead.',
+    centre: 'Make real-time 3D the centrepiece. Choose an object, material or space that belongs to this business and could not belong to another. Model it in code with convincing light, material and depth, let scroll move the camera or change the object, and let the cursor affect it. A floating blob, a particle field or a plain spinning shape is not enough.',
+    none: 'Do not use WebGL or 3D scenes. Get depth from layering, scale, masking, light and texture.'
+  };
+
 
   function read() {
     const d = new FormData(form), t = k => String(d.get(k) || '').replace(/\r/g, '').trim();
     return { name: t('name'), what: t('what'), kind: t('kind'), other: t('other'), audience: t('audience'),
-      tone: d.getAll('tone'), look: t('look'), action: t('action'), target: t('target'), content: t('content'), format: t('format') || 'html' };
+      tone: d.getAll('tone'), look: t('look'), action: t('action'), target: t('target'), content: t('content'), format: t('format') || 'html', three: t('three') || 'fits' };
   }
 
   // Unanswered questions show as a gap in the preview. The finished prompt handles them explicitly.
   const gap = s => `\u0001${s}\u0002`;
   // Answers sit inside tagged sections, so a pasted closing tag must not end a section early.
-  const safe = s => s.replace(/<(\/?)(purpose|business|audience|goal|feel|content|design|build|boundaries|check|finish)>/gi, '($1$2)');
+  const safe = s => s.replace(/<(\/?)(purpose|business|audience|goal|feel|content|standard|design|motion|build|boundaries|check|finish)>/gi, '($1$2)');
 
   function sections(raw) {
     const a = Object.fromEntries(Object.entries(raw).map(([k, v]) => [k, typeof v === 'string' ? safe(v) : v]));
@@ -36,17 +42,19 @@
     const action = a.action || gap('main action');
     const html = a.format === 'html';
     return [
-      ['purpose', `I'm building a landing page for ${name}. It has one job: get the right visitor to take one action, "${action}". Use the brief below to make every decision about copy, layout and design. Build the finished page, not a plan or a mockup.`],
+      ['purpose', `I'm building a landing page for ${name}. It has one job: get the right visitor to take one action, "${action}". It should also be good enough to win Awwwards Site of the Day, because the page itself is the proof of how good this business is. Build the finished page, not a plan or a mockup.`],
       ['business', `Name: ${name}\nKind: ${kind}\nWhat it does: ${a.what || gap('what it does, and where')}`],
       ['audience', a.audience || gap('who the page is for')],
       ['goal', `Main action: ${action}\n${a.target ? `It goes to: ${a.target}` : 'It goes to: not supplied. Use a clearly marked placeholder link and tell me it needs replacing.'}\n\nMake this action available in the first screen and again wherever a visitor is likely to have decided. Any other link should be visibly quieter.`],
       ['feel', `${a.tone.length ? a.tone.map(t => TONES[t]).join('\n') : gap('tone')}${a.look ? `\n\nVisual cues from me, which take priority over your own choices:\n${a.look}` : '\n\nI have not set colours or fonts, so choose them and commit to the choice.'}`],
       ['content', `${a.content ? 'These are the facts and copy I have. Keep facts, prices, dates and quotes exactly as written. You can tighten and reorder the rest.\n\n' + a.content : gap('your copy, prices, hours and links')}\n\nIf the page needs a fact that is not here, write a short placeholder in square brackets, such as [opening hours]. Never invent reviews, client names, numbers, awards or prices.`],
-      ['design', `Design this for ${name} specifically. Someone in the same line of work should not be able to swap in their logo and use it.\n\nTake the visual ideas from the business itself: its materials, places, tools and language. Choose one memorable idea, build the first screen around it, and keep everything else quiet enough to support it.\n\nPick typefaces with character that suit the tone, and a palette with one clearly dominant colour. Let the content decide the sections and their order. Avoid the usual generated look: a centred headline over a purple gradient, rows of identical rounded cards, an icon above every heading, and stock phrases such as "elevate your experience".\n\nUse motion only where it explains something or marks one important moment.\n\nIf I attach photos or a logo, use them. If not, make the design work with type, colour, shape and CSS or SVG, and mark where real photography should go.`],
-      ['build', `${html ? 'Deliver one self-contained index.html with the CSS and JavaScript inside it. No build step or framework. Web fonts can load from Google Fonts.' : 'Deliver a Next.js project using the App Router and TypeScript. Keep dependencies few, and make sure it installs, builds and runs without errors.'}\n\nThe page must:\n- work from 360px phones to wide desktops, with no sideways scrolling\n- meet WCAG AA contrast, work fully by keyboard and show visible focus\n- respect the reduced motion setting\n- load quickly, with images sized and compressed\n- include a page title, a meta description and social sharing tags written for ${name}`],
-      ['boundaries', `Build this one page and nothing extra: no additional pages, cookie banners, chat widgets, analytics or sign-ups unless the brief asks for them. Do the simplest thing that works well.\n\nWhen you have enough to act, act. Make reasonable design decisions yourself instead of listing options. Pause only if you need something that only I can provide and a placeholder would not do.`],
-      ['check', `Before you finish, view the page at 390px and 1440px wide if you have a way to render it, and fix what looks wrong. Then check it against this brief: every supplied fact is present and unchanged, the main action works, and nothing was invented. Only say something is tested if you tested it.`],
-      ['finish', `Give me the finished ${html ? 'file' : 'project'} first. Then, in a few plain sentences, tell me the main design idea, every placeholder I need to replace, and anything you could not check.`]
+      ['standard', `Awwwards juries score design, usability, creativity and content. Aim to score highly on all four, so the page is striking and also quick to understand and easy to use.\n\nGo well beyond a competent landing page. Put in the custom interactions, transitions and small details that a specialist studio would spend weeks on. Everything you start should be finished and polished.`],
+      ['design', `Start with one big idea that could only belong to ${name}. Take it from the business itself: its materials, places, tools, movements and language. That idea should drive the first screen, the layout, the motion and the ending, so the page feels like one piece and not a stack of sections.\n\nSpacing: keep it clean and confident. Set a consistent spacing scale and grid, give the important things a lot of room, and let sections breathe. Vary the rhythm between full-bleed moments and quiet ones. Align everything on purpose.\n\nType: make it a main visual element. Use typefaces with character, strong contrast in scale, and tight control of line length and line breaks at every screen size.\n\nColour: commit to a small palette with one dominant colour, and let light, texture and imagery add the richness.\n\nAvoid the usual generated look: a centred headline over a purple gradient, rows of identical rounded cards, an icon above every heading, glowing blobs, and stock phrases such as "elevate your experience".\n\nIf I attach photos or a logo, build the art direction around them. If not, create the visuals in code with type, shape, shader, canvas or SVG, and mark where real photography should go.`],
+      ['motion', `Motion is a main part of this design. Give the page its own way of moving, with shared timing and easing that match the tone above, and use it everywhere.\n\nOpening: a short, memorable entrance that introduces the main idea. The headline and main action must be readable within about two seconds.\n\nScroll: at least one signature sequence where scrolling drives a real change, such as a pinned scene, a camera move, an object assembling, or one section turning into the next. Give the other sections their own quieter behaviour. Do not repeat one fade-up on everything.\n\nHover and press: design custom states for links, buttons, images and the main action. They should respond immediately, feel physical and suit the idea. On touch screens, give the same moments a press or scroll version.\n\nInvention: include at least one interaction people will not have seen on another site in this field, and make sure it helps tell the story.\n\n3D: ${THREE[a.three] || THREE.fits}`],
+      ['build', `${html ? 'Deliver one self-contained index.html with the CSS and JavaScript inside it. No build step or framework. You can load web fonts and well-known libraries from a CDN with pinned versions, such as GSAP with ScrollTrigger for motion, Lenis for smooth scrolling and Three.js for 3D. Only load what you use.' : 'Deliver a Next.js project using the App Router and TypeScript. Use GSAP with ScrollTrigger for motion, Lenis for smooth scrolling and Three.js or React Three Fiber for 3D where they are needed. Clean up animations when components unmount, and make sure it installs, builds and runs without errors.'}\n\nThe page must:\n- work from 360px phones to wide desktops, with no sideways scrolling\n- meet WCAG AA contrast, work fully by keyboard and show visible focus\n- keep motion smooth on a mid-range phone: animate transform and opacity, limit 3D resolution, and pause anything off screen\n- show all content and a working main action if a script, library or WebGL fails to load\n- keep scrolling in the visitor's control: pinned scenes are fine, but do not override its speed or direction, and do not make people wait to reach the content\n- offer a calm, complete version when reduced motion is on\n- show something useful straight away and load heavy visuals after it\n- include a page title, a meta description and social sharing tags written for ${name}`],
+      ['boundaries', `Build this one page and nothing extra: no additional pages, cookie banners, chat widgets, analytics or sign-ups unless the brief asks for them. Put the ambition into the design and motion of this page, not into extra features.\n\nWhen you have enough to act, act. Make reasonable design decisions yourself instead of listing options. Pause only if you need something that only I can provide and a placeholder would not do.`],
+      ['check', `Work in passes. Once the page runs, look at it properly before you call it finished, if you have a way to render it:\n- take screenshots at 390px and 1440px wide, at the top, in the middle of each scroll sequence and at the end\n- try the hover, press and keyboard states, and the reduced motion version\n- check the browser console for errors\n\nThen judge it as an Awwwards juror would. Find the three weakest parts, whether that is spacing, type, motion or originality, and improve them. Do this at least twice.\n\nFinally, check it against this brief: every supplied fact is present and unchanged, the main action works, and nothing was invented. Only say something is tested if you tested it.`],
+      ['finish', `Give me the finished ${html ? 'file' : 'project'} first. Then, in a few plain sentences, tell me the main design idea, the signature interaction, every placeholder I need to replace, and anything you could not check.`]
     ];
   }
   const missing = a => [!a.name && 'name', !a.what && 'what', !(a.kind && (a.kind !== 'Other' || a.other)) && 'kind', !a.audience && 'audience', !a.tone.length && 'tone', !a.action && 'action', !a.content && 'content'].filter(Boolean);
@@ -79,7 +87,7 @@
     return hotEl;
   }
   // Bring the section being answered into view.
-  const FOR = { name: 'business', what: 'business', kind: 'business', other: 'business', audience: 'audience', tone: 'feel', look: 'feel', action: 'goal', target: 'goal', content: 'content', format: 'build' };
+  const FOR = { name: 'business', what: 'business', kind: 'business', other: 'business', audience: 'audience', tone: 'feel', look: 'feel', action: 'goal', target: 'goal', content: 'content', format: 'build', three: 'motion' };
   function follow(field) {
     const el = [...sheet.querySelectorAll('.tag')].find(e => e.textContent === `<${FOR[field]}>`);
     if (el) sheet.scrollTop += el.getBoundingClientRect().top - sheet.getBoundingClientRect().top - 24;
@@ -91,6 +99,7 @@
     ['name', 'what', 'other', 'audience', 'look', 'action', 'target', 'content'].forEach(k => { if (typeof a[k] === 'string') form.elements[k].value = a[k]; });
     form.querySelectorAll('[name=kind]').forEach(r => { r.checked = r.value === a.kind; });
     form.querySelectorAll('[name=format]').forEach(r => { r.checked = r.value === (a.format || 'html'); });
+    form.querySelectorAll('[name=three]').forEach(r => { r.checked = r.value === (a.three || 'fits'); });
     form.querySelectorAll('[name=tone]').forEach(c => { c.checked = (a.tone || []).includes(c.value); });
   }
   form.addEventListener('input', e => { render(); follow(e.target.name); save(); status.textContent = ''; });
@@ -146,7 +155,7 @@
     head(17, [255, 255, 255]); doc.text('How to use this', M, 560);
     body(12, [242, 242, 242]);
     let hy = 586;
-    [`Start a new chat and choose ${MODEL}, or the newest Fable model you have. If there is an effort setting, use high.`,
+    [`Start a new chat and choose ${MODEL}, or the newest Fable model you have. If there is an effort setting, choose the highest one. A page like this can take a while to build.`,
      'Attach this PDF, plus any logo and photos you want on the page.',
      'Send this message with it:'].forEach((t, i) => {
       doc.text(`${i + 1}.`, M, hy); const l = doc.splitTextToSize(t, W - M * 2 - 20); doc.text(l, M + 20, hy, { lineHeightFactor: 1.45 }); hy += l.length * 17.4 + 7;
